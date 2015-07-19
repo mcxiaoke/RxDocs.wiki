@@ -1,10 +1,11 @@
-This page shows operators with which you can transform items that are emitted by an Observable.
 
-* [**`map( )`**](http://reactivex.io/documentation/operators/map.html) — transform the items emitted by an Observable by applying a function to each of them
-* [**`flatMap( )`, `concatMap( )`, and `flatMapIterable( )`**](http://reactivex.io/documentation/operators/flatmap.html) — transform the items emitted by an Observable into Observables (or Iterables), then flatten this into a single Observable
-* [**`switchMap( )`**](http://reactivex.io/documentation/operators/flatmap.html) — transform the items emitted by an Observable into Observables, and mirror those items emitted by the most-recently transformed Observable
-* [**`scan( )`**](http://reactivex.io/documentation/operators/scan.html) — apply a function to each item emitted by an Observable, sequentially, and emit each successive value
-* [**`groupBy( )`**](http://reactivex.io/documentation/operators/groupby.html) — divide an Observable into a set of Observables that emit groups of items from the original Observable, organized by key
-* [**`buffer( )`**](http://reactivex.io/documentation/operators/buffer.html) — periodically gather items from an Observable into bundles and emit these bundles rather than emitting the items one at a time 
-* [**`window( )`**](http://reactivex.io/documentation/operators/window.html) — periodically subdivide items from an Observable into Observable windows and emit these windows rather than emitting the items one at a time 
-* [**`cast( )`**](http://reactivex.io/documentation/operators/map.html) — cast all items from the source Observable into a particular type before reemitting them
+这个页面展示了可用于对Observable发送的数据执行变换操作的各种操作符。
+
+* [**`map( )`**](http://reactivex.io/documentation/operators/map.html) — 对序列的每一项都应用一个函数来变换Observable发送的数据序列
+* [**`flatMap( )`, `concatMap( )`, and `flatMapIterable( )`**](http://reactivex.io/documentation/operators/flatmap.html) — 将Observable发送的数据集合变换为Observables集合，然后将这些Observable发送的数据平坦化的放进一个单独的Observable
+* [**`switchMap( )`**](http://reactivex.io/documentation/operators/flatmap.html) — 将Observable发送的数据集合变换为Observables集合，然后只发送这些Observables最近发送的数据
+* [**`scan( )`**](http://reactivex.io/documentation/operators/scan.html) — 对Observable发送的每一项数据应用一个函数，然后按顺序依次发送每一个值
+* [**`groupBy( )`**](http://reactivex.io/documentation/operators/groupby.html) — 将Observable分拆为Observable集合，将原来Observable发送的数据按Key分组，每一个Observable发送一组不同的数据
+* [**`buffer( )`**](http://reactivex.io/documentation/operators/buffer.html) — 它定期从Observable收集数据到一个集合，然后把这些数据集合打包发送，而不是一次发送一个 
+* [**`window( )`**](http://reactivex.io/documentation/operators/window.html) — 定期将来自Observable的数据分拆成一些Observable窗口，然后发送这些窗口，而不是每次发送一项 
+* [**`cast( )`**](http://reactivex.io/documentation/operators/map.html) — 在发送之前强制将Observable发送的所有数据转换为指定类型
