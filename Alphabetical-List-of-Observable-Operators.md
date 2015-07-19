@@ -1,3 +1,5 @@
+### 字母顺序的操作符列表
+
 * **`aggregate( )`** — _see [**`reduce( )`**](Mathematical-and-Aggregate-Operators#reduce)_
 * [**`all( )`**](Conditional-and-Boolean-Operators#all) — determine whether all items emitted by an Observable meet some criteria
 * [**`amb( )`**](Conditional-and-Boolean-Operators#amb) — given two or more source Observables, emits all of the items from the first of these Observables to emit an item
@@ -247,4 +249,4 @@
 * **`++`** (scala) — _see [**`concat( )`**](Mathematical-and-Aggregate-Operators#concat)_
 * **`+:`** (scala) — _see [**`startWith( )`**](Combining-Observables#startwith)_
 
-(⁇) — this proposed operator is not part of RxJava 1.0
+(⁇) — 表示这个操作符不是RxJava 1.0的组成部分
