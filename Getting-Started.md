@@ -1,8 +1,8 @@
-## Getting Binaries
+## 下载二进制文件
 
-You can find binaries and dependency information for Maven, Ivy, Gradle, SBT, and others at [http://search.maven.org](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22io.reactivex%22%20AND%20a%3A%22rxjava%22).
+你可以在Maven Central [http://search.maven.org](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22io.reactivex%22%20AND%20a%3A%22rxjava%22) 找到用于Maven, Ivy, Gradle, SBT和其它构建工具需要的二进制文件和依赖信息.
 
-Example for Maven:
+Maven示例:
 
 ```xml
 <dependency>
@@ -11,58 +11,30 @@ Example for Maven:
     <version>1.0.10</version>
 </dependency>
 ```
-and for Ivy:
+Ivy示例:
 
 ```xml
 <dependency org="io.reactivex" name="rxjava" rev="1.0.10" />
 ```
 
-and for SBT:
+SBT示例:
 
 ```scala
 libraryDependencies += "com.netflix.rxjava" % "rxjava-scala" % "1.0.10"
 ```
 
-and for Gradle:
+Gradle示例:
 ```groovy
 compile 'io.reactivex:rxjava:1.0.10'
 ```
 
-If you need to download the jars instead of using a build system, create a Maven `pom` file like this with the desired version:
+如果你没有使用构建系统，想直接下载JAR文件的话可以在这里找到：
 
-```xml
-<?xml version="1.0"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-	<modelVersion>4.0.0</modelVersion>
-	<groupId>com.netflix.rxjava.download</groupId>
-	<artifactId>rxjava-download</artifactId>
-	<version>1.0-SNAPSHOT</version>
-	<name>Simple POM to download rxjava and dependencies</name>
-	<url>http://github.com/ReactiveX/RxJava</url>
-	<dependencies>
-		<dependency>
-			<groupId>io.reactivex</groupId>
-			<artifactId>rxjava</artifactId>
-			<version>1.0.10</version>
-			<scope/>
-		</dependency>
-	</dependencies>
-</project>
-```
+<https://repo1.maven.org/maven2/io/reactivex/>
 
-Then execute:
+## 编译构建
 
-```
-$ mvn -f download-rxjava-pom.xml dependency:copy-dependencies
-```
-
-That command downloads `rxjava-*.jar` and its dependencies into `./target/dependency/`.
-
-You need Java 6 or later.
-
-## Building
-
-To check out and build the RxJava source, issue the following commands:
+检出和构建RxJava的源码，使用以下命令：
 
 ```
 $ git clone git@github.com:ReactiveX/RxJava.git
@@ -70,13 +42,13 @@ $ cd RxJava/
 $ ./gradlew build
 ```
 
-To do a clean build, issue the following command:
+要执行一个完整的构建，使用这个命令：
 
 ```
 $ ./gradlew clean build
 ```
 
-A build should look similar to this:
+构建命令的输出大概是这样的：
 
 ```
 $ ./gradlew build
@@ -101,23 +73,23 @@ BUILD SUCCESSFUL
 Total time: 30.758 secs
 ```
 
-On a clean build you will see the unit tests run. They will look something like this:
+执行完整的构建的话，你会看到单元测试的执行，输出类似于这样：
 
 ```
 > Building > :rxjava:test > 91 tests completed
 ```
 
-#### Troubleshooting
+## 故障排除
 
-One developer reported getting the following error:
+有一位开发者上报了下面这个错误：
 
 > Could not resolve all dependencies for configuration ':language-adaptors:rxjava-scala:provided'
 
-He was able to resolve the problem by removing old versions of `scala-library` from `.gradle/caches` and `.m2/repository/org/scala-lang/` and then doing a clean build. <a href="https://gist.github.com/jaceklaskowski/9496058">(See this page for details.)</a>
+他在从`.gradle/caches`和`.m2/repository/org/scala-lang/`移除了旧版本的 `scala-library`之后解决了这个问题，然后执行了一次完整构建。<a href="https://gist.github.com/jaceklaskowski/9496058">(查看详细信息)</a>
 
-You may get the following error during building RxJava:
+在构建RxJava时你可能会遇到下面的错误:
 
 > Failed to apply plugin [id 'java']
 > Could not generate a proxy class for class nebula.core.NamedContainerProperOrder.
 
-It's a JVM issue, see [GROOVY-6951](https://jira.codehaus.org/browse/GROOVY-6951) for details. If so, you can run `export GRADLE_OPTS=-noverify` before building RxJava, or update your JDK.
+这是JVM的问题，详细信息可以参考 [GROOVY-6951](https://jira.codehaus.org/browse/GROOVY-6951) 。如果遇到这个问题，可以在构建RxJava之前执行 `export GRADLE_OPTS=-noverify`，或者升级你机器上的JDK。
