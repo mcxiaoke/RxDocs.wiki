@@ -1,14 +1,14 @@
-There are a variety of operators that you can use to react to or recover from `onError` notifications from Observables. For example, you might:
+很多操作符可用于对Observable发送的`onError`通知做出响应或者从错误中恢复，例如，你可以：
 
-1. swallow the error and switch over to a backup Observable to continue the sequence
-1. swallow the error and emit a default item
-1. swallow the error and immediately try to restart the failed Observable
-1. swallow the error and try to restart the failed Observable after some back-off interval
+1. 吞掉这个错误，切换到一个备用的Observable继续发送数据
+1. 吞掉这个错误然后发送默认值
+1. 吞掉这个错误并立即尝试重启这个Observable
+1. 吞掉这个错误，在一些回退间隔后重启这个Observable
 
-The following pages explain these operators.
+这是操作符列表：
 
-* [**`onErrorResumeNext( )`**](http://reactivex.io/documentation/operators/catch.html) — instructs an Observable to emit a sequence of items if it encounters an error
-* [**`onErrorReturn( )`**](http://reactivex.io/documentation/operators/catch.html) — instructs an Observable to emit a particular item when it encounters an error
-* [**`onExceptionResumeNext( )`**](http://reactivex.io/documentation/operators/catch.html) — instructs an Observable to continue emitting items after it encounters an exception (but not another variety of throwable)
-* [**`retry( )`**](http://reactivex.io/documentation/operators/retry.html) — if a source Observable emits an error, resubscribe to it in the hopes that it will complete without error
-* [**`retryWhen( )`**](http://reactivex.io/documentation/operators/retry.html) — if a source Observable emits an error, pass that error to another Observable to determine whether to resubscribe to the source
+* [**`onErrorResumeNext( )`**](http://reactivex.io/documentation/operators/catch.html) — 指示Observable在遇到错误时发送一个数据序列
+* [**`onErrorReturn( )`**](http://reactivex.io/documentation/operators/catch.html) — 指示Observable在遇到错误时发送一个特定的数据
+* [**`onExceptionResumeNext( )`**](http://reactivex.io/documentation/operators/catch.html) — instructs an Observable to continue emitting items after it encounters an exception (but not another variety of throwable)指示Observable遇到错误时继续发送数据
+* [**`retry( )`**](http://reactivex.io/documentation/operators/retry.html) — 指示Observable遇到错误时重试
+* [**`retryWhen( )`**](http://reactivex.io/documentation/operators/retry.html) — 指示Observable遇到错误时，将错误传递给另一个Observable来决定是否要重新给订阅这个Observable
