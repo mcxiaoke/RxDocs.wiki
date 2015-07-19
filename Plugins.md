@@ -1,59 +1,60 @@
-Plugins allow you to modify the default behavior of RxJava in several respects:
+插件让你可以用多种方式修改RxJava的默认行为：
 
-* by changing the set of default computation, i/o, and new thread Schedulers
-* by registering a handler for extraordinary errors that RxJava may encounter
-* by registering functions that can take note of the occurrence of several regular RxJava activities
+* 修改默认的计算、IO和新线程调度器集合
+* 为RxJava可能遇到的特殊错误注册一个错误处理器
+* 注册一个函数记录一些常规RxJava活动的发生
 
 # RxJavaSchedulersHook
 
-This plugin allows you to override the default computation, i/o, and new thread Schedulers with Schedulers of your choosing. To do this, extend the class `RxJavaSchedulersHook` and override these methods:
+这个插件让你可以使用你选择的调度器覆盖默认的计算、IO和新线程调度 (`Scheduler`)，要做到这些，需要继承 `RxJavaSchedulersHook` 类并覆写这些方法：
 
 * `Scheduler getComputationScheduler( )`
 * `Scheduler getIOScheduler( )`
 * `Scheduler getNewThreadScheduler( )`
 * `Action0 onSchedule(action)`
 
-Then follow these steps:
+然后是下面这些步骤：
 
-1. Create an object of the new `RxJavaDefaultSchedulers` subclass you have implemented.
-1. Obtain the global `RxJavaPlugins` instance via `RxJavaPlugins.getInstance( )`.
-1. Pass your default schedulers object to the `registerSchedulersHook( )` method of that instance.
+1. 创建一个你实现的 `RxJavaSchedulersHook ` 子类的对象。
+2. 使用 `RxJavaPlugins.getInstance( )` 获取全局的RxJavaPlugins对象。
+3. 将你的默认调度器对象传递给 `RxJavaPlugins` 的 `registerSchedulersHook( )` 方法。
 
-When you do this, RxJava will begin to use the Schedulers returned by your methods rather than its built-in defaults.
+完成这些后，RxJava会开始使用你的方法返回的调度器，而不是内置的默认调度器。
 
 # RxJavaErrorHandler
 
-This plugin allows you to register a function that will handle errors that are passed to `Subscriber.onError(Throwable)`. To do this, extend the class `RxJavaErrorHandler` and override this method:
+这个插件让你可以注册一个函数处理传递给 `Subscriber.onError(Throwable)` 的错误。要做到这一点，需要继承 `RxJavaErrorHandler` 类并覆写这个方法：
 
 * `void handleError(Throwable e)`
 
-Then follow these steps:
+然后是下面这些步骤：
 
-1. Create an object of the new `RxJavaErrorHandler` subclass you have implemented.
-1. Obtain the global `RxJavaPlugins` instance via `RxJavaPlugins.getInstance( )`.
-1. Pass your error handler object to the `registerErrorHandler( )` method of that instance.
+1. 创建一个你实现的 `RxJavaErrorHandler ` 子类的对象。
+2. 使用 `RxJavaPlugins.getInstance( )` 获取全局的RxJavaPlugins对象。
+3. 将你的错误处理器对象传递给 `RxJavaPlugins` 的 `registerErrorHandler( )` 方法。
 
-When you do this, RxJava will begin to use your error handler to field errors that are passed to `Subscriber.onError(Throwable)`.
+完成这些后，RxJava会开始使用你的错误处理器处理传递给 `Subscriber.onError(Throwable)` 的错误。
 
 # RxJavaObservableExecutionHook
 
-This plugin allows you to register functions that RxJava will call upon certain regular RxJava activities, for instance for logging or metrics-collection purposes. To do this, extend the class `RxJavaObservableExecutionHook` and override any or all of these methods:
+这个插件让你可以注册一个函数用于记录日志或者性能数据收集，RxJava在某些常规活动时会调用它。要做到这一点，需要继承 `RxJavaObservableExecutionHook` 类并覆写这些方法：
 
 <table><thead>
- <tr><th>method</th><th>when invoked</th></tr>
+ <tr><th>方法</th><th>何时调用</th></tr>
  </thead><tbody>
-  <tr><td><tt>onCreate( )</tt></td><td>during <tt>Observable.create( )</tt></td></tr>
-  <tr><td><tt>onSubscribeStart( )</tt></td><td>immediately before <tt>Observable.subscribe( )</tt></td></tr>
-  <tr><td><tt>onSubscribeReturn( )</tt></td><td>immediately after <tt>Observable.subscribe( )</tt></td></tr>
-  <tr><td><tt>onSubscribeError( )</tt></td><td>upon a failed execution of <tt>Observable.subscribe( )</tt></td></tr>
-  <tr><td><tt>onLift( )</tt></td><td>during <tt>Observable.lift( )</tt></td></tr>
+  <tr><td><tt>onCreate( )</tt></td><td>在 <tt>Observable.create( )</tt>方法中</td></tr>
+  <tr><td><tt>onSubscribeStart( )</tt></td><td>在 <tt>Observable.subscribe( )</tt>之前立刻</td></tr>
+  <tr><td><tt>onSubscribeReturn( )</tt></td><td>在 <tt>Observable.subscribe( )</tt>之后立刻</td></tr>
+  <tr><td><tt>onSubscribeError( )</tt></td><td>在<tt>Observable.subscribe( )</tt>执行失败时</td></tr>
+  <tr><td><tt>onLift( )</tt></td><td>在<tt>Observable.lift( )</tt>方法中</td></tr>
  </tbody>
 </table>
 
-Then follow these steps:
+然后是下面这些步骤：
 
-1. Create an object of the new `RxJavaObservableExecutionHook` subclass you have implemented.
-1. Obtain the global `RxJavaPlugins` instance via `RxJavaPlugins.getInstance( )`.
-1. Pass your execution hooks object to the `registerObservableExecutionHook( )` method of that instance.
+1. 创建一个你实现的 `RxJavaObservableExecutionHook ` 子类的对象。
+2. 使用 `RxJavaPlugins.getInstance( )` 获取全局的RxJavaPlugins对象。
+3. 将你的Hook对象传递给 `RxJavaPlugins` 的 `registerObservableExecutionHook( )` 方法。
 
 When you do this, RxJava will begin to call your functions when it encounters the specific conditions they were designed to take note of.
+完成这些后，在满足某些特殊的条件时，RxJava会开始调用你的方法。
