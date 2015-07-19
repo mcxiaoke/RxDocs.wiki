@@ -1,6 +1,7 @@
-* [ReactiveX中文文档](https://github.com/mcxiaoke/RxDocs/)
+* [Rx文档](https://github.com/mcxiaoke/RxDocs/)
+* [介绍](https://github.com/ReactiveX/RxJava/wiki/Home)
 * [入门指南](Getting-Started.md)
-* [怎样使用RxJava](How_To_Use_RxJava.md)
+* [怎样使用](How_To_Use_RxJava.md)
 * [[Additional Reading]]
 * [[Observable]]
   * [[Creating Observables]]
