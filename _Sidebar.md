@@ -1,9 +1,9 @@
-* [Rx文档](https://github.com/mcxiaoke/RxDocs/)
+* [ReactiveX](https://github.com/mcxiaoke/RxDocs/)
 * [[介绍|Home]]
 * [[入门指南|Getting Started]]
 * [[怎样使用|How To Use RxJava]]
 * [[补充阅读|Additional Reading]]
-* [[Observable使用说明|Observable]]
+* [[Observable|Observable]]
   * [[创建操作|Creating Observables]]
   * [[变换操作|Transforming Observables]]
   * [[过滤操作|Filtering Observables]]
@@ -20,9 +20,9 @@
   * [[实现自定义操作符|Implementing Your Own Operators]]
 * [[Subject]]
 * [[Scheduler]]
-* [[Plugins]]
-* [[Backpressure]]
-* [[Error Handling]]
-* [[The RxJava Android Module]]
-* [[How to Contribute]]
-* [Javadoc](http://reactivex.io/RxJava/javadoc/rx/Observable.html)
+* [[插件|Plugins]]
+* [[反压|Backpressure]]
+* [[错误处理|Error Handling]]
+* [[Android模块|The RxJava Android Module]]
+* [[参与开发|How to Contribute]]
+* [API文档](http://reactivex.io/RxJava/javadoc/rx/Observable.html)
