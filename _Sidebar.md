@@ -1,8 +1,8 @@
 * [Rx文档](https://github.com/mcxiaoke/RxDocs/)
-* [介绍](https://github.com/ReactiveX/RxJava/wiki/Home)
-* [入门指南](Getting-Started.md)
-* [怎样使用](How_To_Use_RxJava.md)
-* [[Additional Reading]]
+* [[介绍|Home]]
+* [[入门指南|Getting Started]]
+* [[怎样使用|How To Use RxJava]]
+* [[补充阅读|Additional Reading]]
 * [[Observable]]
   * [[Creating Observables]]
   * [[Transforming Observables]]
