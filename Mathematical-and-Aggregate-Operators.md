@@ -1,25 +1,25 @@
-This page shows operators that perform mathematical or other operations over an entire sequence of items emitted by an Observable. Because these operations must wait for the source Observable to complete emitting items before they can construct their own emissions (and must usually buffer these items), these operators are dangerous to use on Observables that may have very long or infinite sequences.
+本页展示的操作符用于对整个序列执行算法操作或其它操作，由于这些操作必须等待数据发送完成（通常也必须缓存这些数据），它们对于非常长或者无限的序列来说是危险的，不推荐使用。
 
-#### Operators in the `rxjava-math` module
-* [**`averageInteger( )`**](http://reactivex.io/documentation/operators/average.html) — calculates the average of Integers emitted by an Observable and emits this average
-* [**`averageLong( )`**](http://reactivex.io/documentation/operators/average.html) — calculates the average of Longs emitted by an Observable and emits this average
-* [**`averageFloat( )`**](http://reactivex.io/documentation/operators/average.html) — calculates the average of Floats emitted by an Observable and emits this average
-* [**`averageDouble( )`**](http://reactivex.io/documentation/operators/average.html) — calculates the average of Doubles emitted by an Observable and emits this average
-* [**`max( )`**](http://reactivex.io/documentation/operators/max.html) — emits the maximum value emitted by a source Observable
-* [**`maxBy( )`**](http://reactivex.io/documentation/operators/max.html) — emits the item emitted by the source Observable that has the maximum key value
-* [**`min( )`**](http://reactivex.io/documentation/operators/min.html) — emits the minimum value emitted by a source Observable
-* [**`minBy( )`**](http://reactivex.io/documentation/operators/min.html) — emits the item emitted by the source Observable that has the minimum key value
-* [**`sumInteger( )`**](http://reactivex.io/documentation/operators/sum.html) — adds the Integers emitted by an Observable and emits this sum
-* [**`sumLong( )`**](http://reactivex.io/documentation/operators/sum.html) — adds the Longs emitted by an Observable and emits this sum
-* [**`sumFloat( )`**](http://reactivex.io/documentation/operators/sum.html) — adds the Floats emitted by an Observable and emits this sum
-* [**`sumDouble( )`**](http://reactivex.io/documentation/operators/sum.html) — adds the Doubles emitted by an Observable and emits this sum
+#### `rxjava-math` 模块的操作符
+* [**`averageInteger( )`**](http://reactivex.io/documentation/operators/average.html) — 求序列平均数并发送
+* [**`averageLong( )`**](http://reactivex.io/documentation/operators/average.html) — 求序列平均数并发送
+* [**`averageFloat( )`**](http://reactivex.io/documentation/operators/average.html) — 求序列平均数并发送
+* [**`averageDouble( )`**](http://reactivex.io/documentation/operators/average.html) — 求序列平均数并发送
+* [**`max( )`**](http://reactivex.io/documentation/operators/max.html) — 求序列最大值并发送
+* [**`maxBy( )`**](http://reactivex.io/documentation/operators/max.html) — 求最大key对应的值并发送
+* [**`min( )`**](http://reactivex.io/documentation/operators/min.html) — 求最小值并发送
+* [**`minBy( )`**](http://reactivex.io/documentation/operators/min.html) — 求最小Key对应的值并发送
+* [**`sumInteger( )`**](http://reactivex.io/documentation/operators/sum.html) — 求和并发送
+* [**`sumLong( )`**](http://reactivex.io/documentation/operators/sum.html) — 求和并发送
+* [**`sumFloat( )`**](http://reactivex.io/documentation/operators/sum.html) — 求和并发送
+* [**`sumDouble( )`**](http://reactivex.io/documentation/operators/sum.html) — 求和并发送
 
-#### Other Aggregate Operators
-* [**`concat( )`**](http://reactivex.io/documentation/operators/concat.html) — concatenate two or more Observables sequentially
-* [**`count( )` and `countLong( )`**](http://reactivex.io/documentation/operators/count.html) — counts the number of items emitted by an Observable and emits this count
-* [**`reduce( )`**](http://reactivex.io/documentation/operators/reduce.html) — apply a function to each emitted item, sequentially, and emit only the final accumulated value
-* [**`collect( )`**](http://reactivex.io/documentation/operators/reduce.html) — collect items emitted by the source Observable into a single mutable data structure and return an Observable that emits this structure
-* [**`toList( )`**](http://reactivex.io/documentation/operators/to.html) — collect all items from an Observable and emit them as a single List
-* [**`toSortedList( )`**](http://reactivex.io/documentation/operators/to.html) — collect all items from an Observable and emit them as a single, sorted List
-* [**`toMap( )`**](http://reactivex.io/documentation/operators/to.html) — convert the sequence of items emitted by an Observable into a map keyed by a specified key function
-* [**`toMultiMap( )`**](http://reactivex.io/documentation/operators/to.html) — convert the sequence of items emitted by an Observable into an ArrayList that is also a map keyed by a specified key function
+#### 其它聚合操作符
+* [**`concat( )`**](http://reactivex.io/documentation/operators/concat.html) — 顺序连接多个Observables
+* [**`count( )` and `countLong( )`**](http://reactivex.io/documentation/operators/count.html) — 计算数据项的个数并发送结果
+* [**`reduce( )`**](http://reactivex.io/documentation/operators/reduce.html) — 对序列使用reduce()函数并发送对吼的结果
+* [**`collect( )`**](http://reactivex.io/documentation/operators/reduce.html) — 将原Observable发送的数据放到一个单一的可变的数据结构中，然后返回一个发送这个数据结构的Observable
+* [**`toList( )`**](http://reactivex.io/documentation/operators/to.html) — 收集原Observable发送的所有数据到一个列表，然后返回这个列表
+* [**`toSortedList( )`**](http://reactivex.io/documentation/operators/to.html) — 收集原Observable发送的所有数据到一个有序列表，然后返回这个列表
+* [**`toMap( )`**](http://reactivex.io/documentation/operators/to.html) — 将序列数据转换为一个Map，Map的key是根据一个函数计算的
+* [**`toMultiMap( )`**](http://reactivex.io/documentation/operators/to.html) — 将序列数据转换为一个列表，同时也是一个Map，Map的key是根据一个函数计算的
