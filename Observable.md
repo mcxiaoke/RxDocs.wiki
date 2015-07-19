@@ -1,3 +1,4 @@
-In RxJava an object that implements the _Observer_ interface _subscribes_ to an object of the _Observable_ class. Then that subscriber reacts to whatever item or sequence of items the Observable object _emits_. This pattern facilitates concurrent operations because it does not need to block while waiting for the Observable to emit objects, but instead it creates a sentry in the form of a subscriber that stands ready to react appropriately at whatever future time the Observable does so.
+在RxJava中，一个实现了_Observer_接口的对象可以订阅(_subscribes_)一个_Observable_ 类的实例。然后，订阅者(subscriber)对Observable发送(_emit_)的任何数据或数据序列作出响应。这种模式简化了并发操作，因为它不需要在等待Observable发送数据时阻塞，而是以观察者的形式创建了一个处于待命状态的哨兵，哨兵适当地响应未来某个时间Observable要做的事。
 
-For information about the Observable class, see [the Observable documentation page at ReactiveX.io](http://reactivex.io/documentation/observable.html).
+
+更多有关Observable类的信息可以参考 [RxDocs项目Observable的中文文档](https://github.com/mcxiaoke/RxDocs/blob/master/docs/Observables.md).
