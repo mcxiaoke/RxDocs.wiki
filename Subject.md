@@ -1,11 +1,11 @@
-A <a href="http://reactivex.io/RxJava/javadoc/rx/subjects/Subject.html">`Subject`</a> is a sort of bridge or proxy that acts both as an `Subscriber` and as an `Observable`. Because it is a Subscriber, it can subscribe to one or more Observables, and because it is an Observable, it can pass through the items it observes by reemitting them, and it can also emit new items.
+[`Subject`](https://github.com/mcxiaoke/RxDocs/blob/master/docs/Subject.md) 可以看成是一个桥梁或者代理，它同时充当了 `Subscriber` 和 [`Observable`](https://github.com/mcxiaoke/RxDocs/blob/master/docs/Observables.md) 的角色。因为它是一个`Subscriber `，它可以订阅一个或多个Observable；又因为它是一个`Observable`，它可以转发它收到的数据，也可以发送新的数据。
 
-For more information about the varieties of Subject and how to use them, see [the ReactiveX `Subject` documentation](http://reactivex.io/documentation/subject.html).
+更多关于`Subject `的种类和如何使用的信息，请参考 [`Subject中文文档`](https://github.com/mcxiaoke/RxDocs/blob/master/docs/Subject.md)。
 
-#### Serializing
-When you use a Subject as a Subscriber, take care not to call its `onNext( )` method (or its other `on` methods) from multiple threads, as this could lead to non-serialized calls, which violates the Observable contract and creates an ambiguity in the resulting Subject.
+### 串行化
+如果你把 `Subject` 当作一个 `Subscriber ` 使用，注意不要从多个线程中调用它的onNext方法（包括其它的on系列方法），这可能导致同时（非顺序）调用，这会违反Observable协议，给Subject的结果增加了不确定性。
 
-To protect a Subject from this danger, you can convert it into a [`SerializedSubject`](http://reactivex.io/RxJava/javadoc/rx/subjects/SerializedSubject.html) with code like the following:
+要避免此类问题，你可以将 `Subject` 转换为一个 [`SerializedSubject`](http://reactivex.io/RxJava/javadoc/rx/subjects/SerializedSubject.html) ，类似于这样：
 
 ```java
 mySafeSubject = new SerializedSubject( myUnsafeSubject );
