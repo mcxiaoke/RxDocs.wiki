@@ -1,33 +1,38 @@
-RxJava is still a work in progress and has a long list of work documented in the [[Issues|https://github.com/ReactiveX/RxJava/issues]].
+RxJava的开发仍在持续进行中，而且有一个很长的任务列表需要处理：[RxJava Issues](https://github.com/ReactiveX/RxJava/issues)。
 
+如果你愿意贡献代码，我们请你：
 
-If you wish to contribute we would ask that you:
-- read [[Rx Design Guidelines|http://blogs.msdn.com/b/rxteam/archive/2010/10/28/rx-design-guidelines.aspx]]
-- review existing code and comply with existing patterns and idioms
-- include unit tests
-- stick to Rx contracts as defined by the Rx.Net implementation when porting operators (each issue attempts to reference the correct documentation from MSDN)
+- 阅读 [[Rx Design Guidelines|http://blogs.msdn.com/b/rxteam/archive/2010/10/28/rx-design-guidelines.aspx]]
+- 审阅现有的代码，并且遵从已有的模式和习惯
+- 包含单元测试
+- 移植操作符的时候坚持Rx.Net实现定义的Rx协议（每一个条目都试着引用正确的MSDN文档）
 
-Information about licensing can be found at: [[CONTRIBUTING|https://github.com/ReactiveX/RxJava/blob/1.x/CONTRIBUTING.md]].
+有关许可协议的信息可以在这里找到：[CONTRIBUTING](https://github.com/ReactiveX/RxJava/blob/1.x/CONTRIBUTING.md)
 
-## How to import the project into Eclipse
-Two options below:
+## 将工程导入Eclipse
 
-###Import as Eclipse project 
+有两种方法：
+
+###作为Eclipse项目导入
+
+先执行命令：
 
     ./gradlew eclipse
 
-In Eclipse 
+打开Eclipse：
+
 * choose File - Import - General - Existing Projects into Workspace
 * Browse to RxJava folder
 * click Finish.
 * Right click on the project in Package Explorer, select Properties - Java Compiler - Errors/Warnings - click Enable project specific settings.
 * Still in Errors/Warnings, go to Deprecated and restricted API and set Forbidden reference (access-rules) to Warning.
 
-###Import as Gradle project
+###作为Gradle项目导入
 
-You need the Gradle plugin for Eclipse installed.
+你需要安装Eclise的Gradle插件。
 
-In Eclipse 
+打开Eclipse：
+
 * choose File - Import - Gradle - Gradle Project. 
 * Browse to RxJava folder
 * click Build Model
